@@ -3,6 +3,13 @@ extends CharacterBody2D
 const SPEED = 140.0
 
 var direction = 1
+var state = "ACTIVE"
+
+func trap_enemy() -> void: 
+	state = "TRAPPED"
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	$CollisionShape2D.disabled = true
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

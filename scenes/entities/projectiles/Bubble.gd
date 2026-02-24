@@ -8,6 +8,18 @@ var dir = 1
 var float_up = false
 var timer = 0.0
 
+var trapped_enemy: Node = null
+
+func _ready() -> void:
+	body_entered.connect(_on_body_trapped)
+
+func _on_body_trapped(body: Node) -> void: 
+	if trapped_enemy != null:
+		return 
+	if body.is_in_group("enemies"): 
+		trapped_enemy = body
+		body.trap_enemy()
+
 func _process(delta: float) -> void:
 	timer += delta
 	
@@ -20,6 +32,13 @@ func _process(delta: float) -> void:
 	else: 
 		position.x += dir * SPEED_X * delta
 	
+	# Move trapped enemy with the bubble
+	if trapped_enemy != null: 
+		trapped_enemy.global_position = global_position
+	
 	# Pop the bubble when it reaches lifetime
 	if timer > LIFETIME: 
+		if trapped_enemy != null: 
+			trapped_enemy.queue_free()
+			trapped_enemy = null
 		queue_free()
