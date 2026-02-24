@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsgr86rde2lts"]
+
+[ext_resource type="Texture2D" uid="uid://c5mvn102er2rk" path="res://assets/sprites/ui/title.png" id="1_5mame"]
+[ext_resource type="Texture2D" uid="uid://csi0uqucrsfds" path="res://assets/sprites/ui/space.png" id="2_ab0fm"]
+
+[node name="Menu" type="Control" groups=["menu"]]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(577.50006, 321)
+scale = Vector2(1.4362501, 1.3375)
+texture = ExtResource("1_5mame")
+
+[node name="PressSpace" type="Sprite2D" parent="."]
+position = Vector2(566, 463)
+texture = ExtResource("2_ab0fm")

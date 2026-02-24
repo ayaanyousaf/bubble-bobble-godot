@@ -5,6 +5,16 @@ const SPEED = 140.0
 var direction = 1
 var state = "ACTIVE"
 
+func _ready() -> void:
+	$HurtBox.body_entered.connect(_on_hurtbox_body_entered)
+
+func _on_hurtbox_body_entered(body) -> void:
+	if body.is_in_group("player") and state == "ACTIVE": 
+		var level = get_tree().get_first_node_in_group("level")
+		if level: 
+			level.lose_life() 
+	
+
 func trap_enemy() -> void: 
 	state = "TRAPPED"
 	velocity = Vector2.ZERO

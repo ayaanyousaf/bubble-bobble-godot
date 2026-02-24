@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctsyn5ynnqi1i"]
+
+[ext_resource type="Texture2D" uid="uid://vb30dqp03eqh" path="res://assets/sprites/ui/over.png" id="1_d5qkl"]
+[ext_resource type="Texture2D" uid="uid://csi0uqucrsfds" path="res://assets/sprites/ui/space.png" id="2_ncc6s"]
+
+[node name="GameOver" type="Control" groups=["gameover"]]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Screen" type="Sprite2D" parent="."]
+position = Vector2(576.5, 321)
+scale = Vector2(1.43375, 1.3375)
+texture = ExtResource("1_d5qkl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(579, 553)
+texture = ExtResource("2_ncc6s")

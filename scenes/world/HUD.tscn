@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8ia8vsdudyps"]
+
+[ext_resource type="Script" uid="uid://bor05dlcb40vv" path="res://scenes/world/HUD.gd" id="1_8y1ok"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_8y1ok")
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
+
+[node name="LivesLabel" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 61.0
+offset_bottom = 43.0
+text = "Lives: 3"
+vertical_alignment = 2
