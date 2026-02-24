@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c78y1w462opbu" path="res://scenes/entities/enemies/Enemy.tscn" id="3_pgnbf"]
 [ext_resource type="Texture2D" uid="uid://cufgfem85vvsu" path="res://assets/sprites/background.png" id="4_g1m17"]
 
-[node name="Level01" type="Node2D"]
+[node name="Level01" type="Node2D" groups=["level"]]
 position = Vector2(373, 162)
 script = ExtResource("1_3ptoi")
 
@@ -30,7 +30,7 @@ disable_mode = 2
 collision_layer = 2
 collision_mask = 3
 
-[node name="Player" parent="World" instance=ExtResource("2_vlijf")]
+[node name="Player" parent="World" groups=["player"] instance=ExtResource("2_vlijf")]
 position = Vector2(10, -14)
 collision_layer = 4
 collision_mask = 5

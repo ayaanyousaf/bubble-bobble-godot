@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.5", "Forward Plus")
 [global_group]
 
 enemies=""
+player=""
+level=""
 
 [input]
 

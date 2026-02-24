@@ -1,8 +1,8 @@
 extends Area2D
 
 const SPEED_X = 300.0 # horizontal speed of bubble
-const FLOAT_SPEED = 100.0 # speed at which the bubble floats up
-const LIFETIME = 2.5  # how long the bubble lasts (seconds)
+const FLOAT_SPEED = 70.0 # speed at which the bubble floats up
+const LIFETIME = 3.0  # how long the bubble lasts (seconds)
 
 var dir = 1
 var float_up = false
@@ -14,9 +14,13 @@ func _ready() -> void:
 	body_entered.connect(_on_body_trapped)
 
 func _on_body_trapped(body: Node) -> void: 
-	if trapped_enemy != null:
-		return 
-	if body.is_in_group("enemies"): 
+	# If an enemy is already trapped and player touches the bubble, pop it.
+	if trapped_enemy != null and body.is_in_group("player"):
+		pop()
+		return
+	
+	# Trap the enemy otherwise
+	if trapped_enemy == null and body.is_in_group("enemies"):
 		trapped_enemy = body
 		body.trap_enemy()
 
@@ -41,4 +45,17 @@ func _process(delta: float) -> void:
 		if trapped_enemy != null: 
 			trapped_enemy.queue_free()
 			trapped_enemy = null
+		queue_free()
+
+func pop() -> void: 
+	if trapped_enemy != null: 
+		trapped_enemy.queue_free()
+		trapped_enemy = null
+		
+		# update score in level
+		var level = get_tree().get_first_node_in_group("level")
+		
+		if level != null and level.has_method("add_score"): 
+			level.add_score(100)
+			
 		queue_free()
