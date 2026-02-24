@@ -6,7 +6,7 @@ var bubble_scene = preload("res://scenes/entities/projectiles/Bubble.tscn")
 var facing = 1 # last known direction
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -570.0
 
 func _physics_process(delta: float) -> void:
 	# Add horizontal input
